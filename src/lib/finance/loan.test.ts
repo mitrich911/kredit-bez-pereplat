@@ -1,9 +1,15 @@
 import { describe, expect, it } from "vitest";
 import { annuityPayment, buildSchedule, accrueInterest, balanceOn } from "./loan";
-import { addMonths, splitByYears } from "./dates";
+import { addMonths, parseDate, splitByYears } from "./dates";
 import { d } from "./money";
 
 describe("даты", () => {
+  it("отклоняет невозможные месяцы и дни, а корректные даты принимает", () => {
+    for (const date of ["2026-13-01", "2026-00-01", "2026-02-29", "2026-04-31"]) {
+      expect(() => parseDate(date)).toThrow("Некорректная дата");
+    }
+    expect(parseDate("2028-02-29").toISOString()).toBe("2028-02-29T00:00:00.000Z");
+  });
   it("переносит 31-е число на конец короткого месяца", () => {
     expect(addMonths("2026-01-31", 1)).toBe("2026-02-28");
     expect(addMonths("2028-01-31", 1)).toBe("2028-02-29");

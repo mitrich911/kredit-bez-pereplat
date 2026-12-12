@@ -7,7 +7,9 @@ export function parseDate(iso: string): Date {
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
   if (!m) throw new Error(`Некорректная дата: ${iso}`);
   const date = new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])));
-  if (date.getUTCDate() !== Number(m[3])) throw new Error(`Некорректная дата: ${iso}`);
+  if (date.getUTCFullYear() !== Number(m[1]) || date.getUTCMonth() !== Number(m[2]) - 1 || date.getUTCDate() !== Number(m[3])) {
+    throw new Error(`Некорректная дата: ${iso}`);
+  }
   return date;
 }
 
